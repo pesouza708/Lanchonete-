@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gordão Lanches · Hamburgueria Gourmet</title>
+  <meta name="description" content="Hamburgueria gourmet em Salto/SP: blends artesanais, pão brioche e molhos da casa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <!-- ================= TOPO ================= -->
+  <header class="topo" id="topo">
+    <a class="marca" href="#inicio">Gordão Lanches<span>Burger Gourmet</span></a>
+
+    <nav class="menu">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#promocao">Promoção</a>
+      <a href="#mapa">Onde estamos</a>
+    </nav>
+
+    <div class="topo-acoes">
+      <span id="statusLoja" class="status">...</span>
+      <button class="btn-carrinho" id="abrirCarrinho" aria-label="Abrir meu pedido">
+        🛒 Meu pedido <span class="contador" id="contador">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= DESTAQUE / CAPA ================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-conteudo">
+      <p class="selo">Hamburgueria Gourmet · Salto/SP</p>
+      <h1>O hambúrguer que merece <em>mais uma mordida</em></h1>
+      <p id="boasVindas" class="hero-texto">
+        Blend artesanal de 180g, pão brioche de fermentação lenta e molhos feitos aqui na casa.
+      </p>
+      <div class="hero-botoes">
+        <a href="#cardapio" class="botao">Fazer meu pedido</a>
+        <a href="#promocao" class="botao botao-contorno">Promoção de hoje</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DIFERENCIAIS ================= -->
+  <section class="diferenciais">
+    <div class="dif"><strong>180g</strong><span>de blend artesanal</span></div>
+    <div class="dif"><strong>Brioche</strong><span>assado todo dia</span></div>
+    <div class="dif"><strong>Molhos</strong><span>feitos na casa</span></div>
+    <div class="dif"><strong>Frete grátis</strong><span>acima de R$ 100</span></div>
+  </section>
+
+  <!-- ================= PROMOÇÃO DO DIA ================= -->
+  <section class="secao" id="promocao">
+    <div class="promo-caixa revelar">
+      <div>
+        <p class="promo-dia" id="promoDia">Promoção de hoje</p>
+        <h2 id="promoTitulo">Carregando...</h2>
+        <p id="promoTexto"></p>
+      </div>
+      <button class="botao" id="usarCupom">Usar cupom GORDAO10</button>
+    </div>
+  </section>
+
+  <!-- ================= CARDÁPIO ================= -->
+  <section class="secao" id="cardapio">
+    <p class="sobretitulo">Nosso cardápio</p>
+    <h2>Escolha seu burger</h2>
+    <p class="subtitulo">Filtre por categoria e clique em <strong>Adicionar</strong>. Seu pedido fica salvo mesmo se você fechar a página.</p>
+
+    <div class="filtros" id="filtros"></div>
+    <div class="grade" id="gradeCardapio"></div>
+  </section>
+
+  <!-- ================= MAPA ================= -->
+  <section class="secao" id="mapa">
+    <p class="sobretitulo">Venha nos visitar</p>
+    <h2>Onde estamos</h2>
+    <iframe
+      title="Localização do McDonald's em Salto/SP"
+      src="https://www.google.com/maps?q=McDonald's+Salto+SP&output=embed"
+      loading="lazy"
+      allowfullscreen
+      referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </section>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer class="rodape">
+    <p class="rodape-marca">Gordão Lanches</p>
+    <p> Av. Getúlio Vargas, 918 · Salto/SP</p>
+    <p>Aberto de terça a domingo, das 18h às 23h</p>
+  </footer>
+
+  <!-- ================= GAVETA DO PEDIDO ================= -->
+  <div class="fundo-escuro" id="fundoEscuro"></div>
+
+  <aside class="gaveta" id="gaveta" aria-label="Meu pedido">
+    <div class="gaveta-topo">
+      <h3>Meu pedido</h3>
+      <button class="fechar" id="fecharCarrinho" aria-label="Fechar">✕</button>
+    </div>
+
+    <div class="gaveta-corpo">
+      <p id="recado" class="recado"></p>
+      <div id="listaPedido" class="lista-pedido"></div>
+
+      <div id="blocoFormulario">
+        <label class="campo">Seu nome
+          <input type="text" id="campoNome" placeholder="Como podemos te chamar?">
+        </label>
+
+        <div class="campo">Como você quer receber?
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="entrega" value="retirada" checked> Retirar no balcão</label>
+            <label class="opcao"><input type="radio" name="entrega" value="entrega"> Entrega (R$ 6,00)</label>
+          </div>
+        </div>
+
+        <label class="campo" id="campoEnderecoBloco" hidden>Endereço de entrega
+          <input type="text" id="campoEndereco" placeholder="Rua, número e bairro">
+        </label>
+
+        <label class="campo">Observações
+          <textarea id="campoObs" rows="2" placeholder="Ex.: carne ao ponto, sem cebola..."></textarea>
+        </label>
+
+        <div class="campo">Cupom de desconto
+          <div class="linha-cupom">
+            <input type="text" id="campoCupom" placeholder="Digite o cupom">
+            <button class="botao-mini" id="aplicarCupom">Aplicar</button>
+          </div>
+          <small id="msgCupom"></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="gaveta-rodape">
+      <p class="frete-dica" id="freteDica"></p>
+      <div class="resumo"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+      <div class="resumo" id="linhaDesconto" hidden><span>Desconto</span><span id="desconto">- R$ 0,00</span></div>
+      <div class="resumo"><span>Entrega</span><span id="entregaValor">R$ 0,00</span></div>
+      <div class="resumo total-linha"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <button class="botao botao-cheio" id="finalizarPedido">Finalizar pedido</button>
+      <button class="botao-limpar" id="limparPedido">Limpar pedido</button>
+    </div>
+  </aside>
+
+  <!-- ================= CONFIRMAÇÃO ================= -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-caixa">
+      <p class="selo">Pedido recebido</p>
+      <h3 id="modalTitulo">Pedido #0000</h3>
+      <pre id="modalResumo"></pre>
+      <a class="botao botao-cheio" id="linkWhats" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="botao-limpar" id="novoPedido">Fazer novo pedido</button>
+    </div>
+  </div>
+
+  <!-- Aviso rápido (toast) -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
