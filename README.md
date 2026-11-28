@@ -17,3 +17,6 @@ Hoje, o **Gordão Lanches** une a tradição do verdadeiro lanche prensado de ru
 
 > *"Atendimento nota 10 e preço justo pelo tamanho do lanche. Dá pra sentir que tudo é feito com capricho e ingredientes frescos."*  
 > — **Rafael T.** ⭐⭐⭐⭐⭐
+
+
+Aviso: A Lanchonete Gordão Lanches, sua história, cardápio e as avaliações exibidas acima são fictícios, criados exclusivamente para fins de estudo, simulação e portfólio.
